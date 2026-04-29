@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Safety Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 URL Safety Checker</h1>
+        <p>Enter a URL to check its safety based on security rules.</p>
+
+        <form id="urlForm" method="POST">
+            <input type="url" id="urlInput" name="url" placeholder="https://example.com" required>
+            <button type="submit" id="checkBtn">Check Safety</button>
+        </form>
+
+        {% if result %}
+        <div class="result-card {{ 'safe' if result.classification == 'Safe' else 'suspicious' if result.classification == 'Suspicious' else 'danger' }}">
+            <h2>{{ result.classification }}</h2>
+            <div class="score">
+                <div class="score-bar">
+                    <div class="score-fill" style="width: {{ result.score }}%"></div>
+                </div>
+                <span>{{ result.score }}/100</span>
+            </div>
+            <ul>
+                {% for reason in result.reasons %}
+                <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+            <p class="timestamp">Analyzed on: {{ result.timestamp }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
